@@ -110,7 +110,7 @@ bool volOk  = (not useVolFil) or (volume > volMa * volMult)
 
 // RSI Filter
 float rsiValRaw = ta.rsi(close, rsiLen)
-float rsiVal    = request.security(syminfo.tickerid, rsiTf, rsiValRaw[barstate.isrealtime ? 0 : 1])
+float rsiVal    = request.security(syminfo.tickerid, rsiTf, barstate.isrealtime ? rsiValRaw : rsiValRaw[1])
 bool rsiLongOk  = (not useRsiFil) or (rsiVal <= rsiMaxLong)
 bool rsiShortOk = (not useRsiFil) or (rsiVal >= rsiMinShort)
 
@@ -419,7 +419,6 @@ if showStatsTable
         color greenC = #26a69a
         color redC   = #ef5350
         color grayC  = #787b86
-        
         table.cell(t, 0, 0, "BREAKOUT STATISTIC", bgcolor=hdrBg, text_color=txtW, text_size=size.small, width=15)
         table.cell(t, 1, 0, "VALUE", bgcolor=hdrBg, text_color=txtW, text_size=size.small, width=12)
         
